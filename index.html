@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>32-Maktab — Rasmiy Veb-sayt va Media Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #11192e 0%, #060911 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.15);
+      border-top-color: #38bdf8;
+      border-right-color: #818cf8;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #e879f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .media-box {
+      width: 100%;
+      height: 215px;
+      max-height: 215px;
+      background-color: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      max-height: 215px;
+      object-fit: contain;
+      background: #020617;
+    }
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      max-height: 215px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <div id="preloader">
+    <div class="relative flex items-center justify-center mb-4">
+      <div class="loader-ring"></div>
+      <span class="absolute text-xl font-extrabold text-sky-400">32</span>
+    </div>
+    <h2 class="text-lg font-bold tracking-widest uppercase text-white">32-Maktab</h2>
+    <p class="text-xs text-slate-400 mt-1">Media portal yuklanmoqda...</p>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg">
+          32
+        </div>
+        <div>
+          <span class="font-extrabold text-base sm:text-lg text-white block leading-none">32-MAKTAB</span>
+          <span class="text-[10px] sm:text-[11px] text-sky-400 font-medium tracking-wider uppercase">Ta'lim & Media Portal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#bosh-sahifa" class="hover:text-sky-400 transition">Bosh sahifa</a>
+        <a href="#binolar" class="hover:text-sky-400 transition">Maktab binolari</a>
+        <a href="#galereya" class="hover:text-sky-400 transition">Video va Rasmlar</a>
+        <a href="#aloqa" class="hover:text-sky-400 transition">Aloqa</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://instagram.com/moxirjanovv_63" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-300 hover:text-white text-xs font-semibold transition">
+          <i class="fab fa-instagram text-sm"></i>
+          <span>@moxirjanovv_63</span>
+        </a>
+
+        <button type="button" onclick="openAdminModal()"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin Panel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="bosh-sahifa" class="pt-28 pb-16 lg:pt-36 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-400 text-xs font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>Zamonaviy ta'lim va raqamli maktab hayoti</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5">
+          Kelajak poydevori <span class="gradient-text">32-Maktabda</span> qo'yiladi
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+          O'quvchilarimizning yutuqlari, ochiq darslar, maktab tadbirlari hamda yangilangan o'quv xonalarimiz bilan tanishing.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#galereya" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs sm:text-sm transition">
+            <i class="fas fa-play-circle mr-1.5"></i> Video va Rasmlarni ko'rish
+          </a>
+          <a href="https://instagram.com/moxirjanovv_63" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fab fa-instagram text-pink-400 text-base"></i> Instagram sahifamiz
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14 reveal">
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1 counter" data-target="700">700</div>
+          <div class="text-xs text-slate-400 font-medium">Iqtidorli o'quvchilar</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400 mb-1 counter" data-target="50">50</div>
+          <div class="text-xs text-slate-400 font-medium">Malakali o'qituvchilar</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-1 counter" data-target="28">28</div>
+          <div class="text-xs text-slate-400 font-medium">Zamonaviy sinfxonalar</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 mb-1 counter" data-target="98">98</div>
+          <div class="text-xs text-slate-400 font-medium">OTMga kirish ko'rsatkichi (%)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BINOLAR -->
+  <section id="binolar" class="py-16 border-t border-slate-800/60 bg-slate-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Infratuzilma</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">32-Maktab Binolari</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-2">
+          Yangi o'quv stollari bilan jihozlangan sinfxonalar va zamonaviy kampus hududi.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 items-center reveal">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="relative h-64 sm:h-80 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80"
+                 alt="32-Maktab asosiy binosi va zamonaviy sinfxona"
+                 class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="px-2.5 py-1 rounded-full bg-sky-500 text-slate-950 text-[11px] font-bold">Asosiy O'quv Binosi</span>
+              <h3 class="text-lg font-bold text-white mt-1.5">Yangi jihozlangan sinfxonalar va kampus hududi</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fas fa-chair"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Yangi ergonomik o'quv stollari</h4>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1">Barcha sinfxonalar mutlaqo yangi, zamonaviy stol va partalar bilan jihozlangan.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">IT va Robototexnika laboratoriyasi</h4>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1">Zamonaviy kompyuter sinflari va interaktiv o'quv muhiti.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fas fa-futbol"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Sport majmuasi</h4>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1">Jismoniy tarbiya va sport to'garaklari uchun qulay maydon va zal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALEREYA -->
+  <section id="galereya" class="py-16 border-t border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Maktab Hayoti</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Video va Foto Galereya</h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1">Qotmaydigan oqimli ijro va saralash imkoniyati</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800 self-start">
+          <button type="button" onclick="filterMedia('all')" id="filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer">Barchasi</button>
+          <button type="button" onclick="filterMedia('video')" id="filter-video" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">Videolar</button>
+          <button type="button" onclick="filterMedia('image')" id="filter-image" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">Rasmlar</button>
+        </div>
+      </div>
+
+      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+    </div>
+  </section>
+
+  <!-- ALOQA -->
+  <section id="aloqa" class="py-16 border-t border-slate-800/60 bg-slate-900/40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white text-2xl mb-5">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-white mb-2.5">32-Maktab ijtimoiy tarmoqlarda</h2>
+        <p class="text-slate-400 max-w-lg mx-auto text-xs sm:text-sm mb-6">
+          Yangiliklar va videolarni rasmiy Instagram sahifamizda kuzatib boring.
+        </p>
+        <a href="https://instagram.com/moxirjanovv_63" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-amber-500 text-white font-bold text-sm transition">
+          <i class="fab fa-instagram text-lg"></i>
+          <span>@moxirjanovv_63 sahifasiga o'tish</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 32-Maktab. Barcha huquqlar himoyalangan.</p>
+      <a href="https://instagram.com/moxirjanovv_63" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-pink-400 transition">
+        <i class="fab fa-instagram mr-1"></i> instagram.com/moxirjanovv_63
+      </a>
+    </div>
+  </footer>
+
+  <!-- ADMIN MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-2xl w-full p-5 sm:p-7 relative shadow-2xl my-8">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="auth-section">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div>
+            <h3 id="auth-title" class="text-lg font-extrabold text-white">Administrator Kirishi</h3>
+            <p id="auth-subtitle" class="text-xs text-slate-400">Login: <b>admin32</b> | Parol: <b>Maktab32#2026</b></p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Login</label>
+            <input type="text" id="login-user" required placeholder="admin32"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Parol</label>
+            <input type="password" id="login-pass" required placeholder="Maktab32#2026"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:border-sky-500" />
+          </div>
+          <p id="login-error" class="text-xs text-rose-400 hidden">Login yoki parol noto'g'ri! (Login: admin32, Parol: Maktab32#2026)</p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+            Tizimga kirish
+          </button>
+        </form>
+      </div>
+
+      <div id="dashboard-section" class="hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+          <div>
+            <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1"></i> Faol Administrator</span>
+            <h3 id="admin-welcome" class="text-lg font-extrabold text-white">Xush kelibsiz, Admin 32-maktab!</h3>
+          </div>
+          <button type="button" onclick="logoutAdmin()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white text-xs font-bold transition cursor-pointer">
+            <i class="fas fa-sign-out-alt mr-1"></i> Chiqish
+          </button>
+        </div>
+
+        <form onsubmit="handleMediaUpload(event)" class="space-y-3.5 bg-slate-950/70 p-4 rounded-2xl border border-slate-800 mb-5">
+          <h4 class="font-bold text-white text-sm"><i class="fas fa-cloud-upload-alt text-sky-400 mr-1.5"></i>Video yoki Rasm qo'shish (Max: 100 MB)</h4>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Sarlavha</label>
+              <input type="text" id="media-title" required placeholder="Masalan: Ochiq dars lavhasi"
+                     class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Turi</label>
+              <select id="media-type" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-sky-500">
+                <option value="video">Video (100 MB gacha)</option>
+                <option value="image">Rasm (JPG, PNG, WEBP)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Qisqacha izoh</label>
+            <input type="text" id="media-desc" required placeholder="Tadbir yoki dars haqida ma'lumot..."
+                   class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-sky-500" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Mahalliy fayl (faqat sizda ko'rinadi, max 100 MB)</label>
+              <input type="file" id="media-file" accept="video/*,image/*" onchange="checkFileSize(this)"
+                     class="w-full text-xs text-slate-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-500 file:text-slate-950 file:font-bold hover:file:bg-sky-400 cursor-pointer" />
+              <span id="file-size-info" class="text-[11px] text-slate-400 mt-1 block">Hajm chegarasi: 100 MB</span>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Barchaga ko'rinadigan URL (https://...mp4 yoki 24fps.mp4)</label>
+              <input type="text" id="media-url" placeholder="24fps.mp4 yoki https://.../video.mp4"
+                     class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-sky-500" />
+            </div>
+          </div>
+
+          <button type="submit" id="upload-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm transition cursor-pointer">
+            Saytga joylash
+          </button>
+        </form>
+
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-emerald-300 text-xs sm:text-sm"><i class="fab fa-github mr-1.5"></i>Barchaga ko'rinadigan index.html eksport</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5">
+              URL orqali qo'shilgan videolar va rasmlarni <b>index.html</b> ichiga saqlab yuklab oling — keyin GitHub'dagi <b>index.html</b> ni yangilang.
+            </p>
+          </div>
+          <button type="button" onclick="exportForGitHub()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+            <i class="fas fa-download mr-1"></i> Yuklab olish
+          </button>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-xs sm:text-sm mb-2.5">Media fayllar ro'yxati</h4>
+          <div id="admin-media-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="embedded-data" type="application/json">
+    {
+      "admin": {
+        "name": "Admin 32-maktab",
+        "login": "admin32",
+        "pass": "Maktab32#2026"
+      },
+      "items": [
+        {
+          "id": "school-24fps",
+          "type": "video",
+          "title": "32-Maktab maxsus lavhasi (24fps)",
+          "desc": "Maktabimiz hayoti va jarayonlaridan tayyorlangan 24fps videolavha.",
+          "src": "24fps.mp4"
+        },
+        {
+          "id": "default-1",
+          "type": "video",
+          "title": "Ochiq lavha — 32-Maktab hayotidan",
+          "desc": "O'quvchilarimizning dars jarayonlari va maktabimizdagi ijodiy muhitdan maxsus videolavha.",
+          "src": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+        },
+        {
+          "id": "default-2",
+          "type": "image",
+          "title": "Yangi jihozlangan sinfxona",
+          "desc": "Zamonaviy o'quv stollari va yorug' sinfxonalarimiz o'quvchilar xizmatida.",
+          "src": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "default-3",
+          "type": "image",
+          "title": "Maktab kutubxonasi va mutolaa zali",
+          "desc": "Boy kitob fondi va tinch o'quv muhiti.",
+          "src": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    window.addEventListener('error', function () {
+      try {
+        var loader = document.getElementById('preloader');
+        if (loader) loader.classList.add('hidden-loader');
+      } catch (e) {}
+      return true;
+    });
+
+    window.addEventListener('unhandledrejection', function (event) {
+      try {
+        if (event && typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+      } catch (e) {}
+    });
+
+    const DEFAULT_ADMIN = {
+      name: "Admin 32-maktab",
+      login: "admin32",
+      pass: "Maktab32#2026"
+    };
+    const MAX_FILE_SIZE = 100 * 1024 * 1024;
+    const DB_NAME = 'Maktab32BlobDB';
+    const STORE_NAME = 'blobStore';
+    let db = null;
+    let currentFilter = 'all';
+    const createdObjectUrls = [];
+    let sessionLoggedIn = false;
+
+    function hidePreloader() {
+      try {
+        const loader = document.getElementById('preloader');
+        if (loader) loader.classList.add('hidden-loader');
+      } catch (e) {}
+    }
+
+    function safeCreateObjectURL(blob) {
+      try {
+        if (window.URL && typeof window.URL.createObjectURL === 'function') {
+          const url = window.URL.createObjectURL(blob);
+          createdObjectUrls.push(url);
+          return url;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function getEmbeddedState() {
+      try {
+        const el = document.getElementById('embedded-data');
+        const parsed = JSON.parse(el && el.textContent ? el.textContent : '{}');
+        return {
+          admin: DEFAULT_ADMIN,
+          items: Array.isArray(parsed.items) ? parsed.items : []
+        };
+      } catch (e) {
+        return { admin: DEFAULT_ADMIN, items: [] };
+      }
+    }
+
+    let appState = getEmbeddedState();
+
+    function initDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!('indexedDB' in window) || !window.indexedDB) return resolve();
+          const request = window.indexedDB.open(DB_NAME, 1);
+          request.onupgradeneeded = (e) => {
+            try {
+              const upgradeDb = e && e.target ? e.target.result : null;
+              if (upgradeDb && !upgradeDb.objectStoreNames.contains(STORE_NAME)) {
+                upgradeDb.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              }
+            } catch (err) {}
+          };
+          request.onsuccess = (e) => {
+            db = e && e.target ? e.target.result : null;
+            resolve();
+          };
+          request.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    async function loadAllState() {
+      try {
+        await initDB();
+        if (db) {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            try {
+              const localRecords = Array.isArray(req.result) ? req.result : [];
+              const existingIds = new Set(appState.items.map(i => i.id));
+              localRecords.forEach(rec => {
+                if (rec && !existingIds.has(rec.id)) {
+                  const objUrl = rec.blob ? safeCreateObjectURL(rec.blob) : (rec.src || '');
+                  if (objUrl) {
+                    appState.items.unshift({
+                      id: rec.id,
+                      type: rec.type === 'image' ? 'image' : 'video',
+                      title: rec.title || 'Media',
+                      desc: rec.desc || '',
+                      src: objUrl,
+                      fileName: rec.fileName || '',
+                      isLocalBlob: Boolean(rec.blob)
+                    });
+                  }
+                }
+              });
+            } catch (e) {}
+            renderMedia();
+            renderAdminList();
+          };
+          req.onerror = () => {
+            renderMedia();
+            renderAdminList();
+          };
+        } else {
+          renderMedia();
+          renderAdminList();
+        }
+      } catch (e) {
+        renderMedia();
+        renderAdminList();
+      }
+    }
+
+    renderMedia();
+    renderAdminList();
+    setTimeout(hidePreloader, 300);
+    setTimeout(hidePreloader, 1000);
+    window.addEventListener('load', () => {
+      setTimeout(hidePreloader, 200);
+      loadAllState();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      createdObjectUrls.forEach(url => {
+        try {
+          if (window.URL && typeof window.URL.revokeObjectURL === 'function') {
+            window.URL.revokeObjectURL(url);
+          }
+        } catch (e) {}
+      });
+    });
+
+    function renderMedia() {
+      try {
+        const grid = document.getElementById('media-grid');
+        if (!grid) return;
+        const filtered = appState.items.filter(item => currentFilter === 'all' || item.type === currentFilter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Hozircha bu bo'limda fayllar yo'q.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(item => `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col w-full">
+            <div class="media-box">
+              ${item.type === 'video'
+                ? `<video src="${item.src}" controls playsinline preload="metadata"></video>`
+                : `<img src="${item.src}" alt="${item.title}" loading="lazy" />`
+              }
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase z-10 ${item.type === 'video' ? 'bg-sky-500 text-slate-950' : 'bg-indigo-500 text-white'}">
+                ${item.type === 'video' ? '<i class="fas fa-video mr-1"></i> Video' : '<i class="fas fa-image mr-1"></i> Rasm'}
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-white text-base mb-1 line-clamp-1">${item.title}</h3>
+                <p class="text-slate-400 text-xs leading-relaxed line-clamp-2">${item.desc}</p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    function filterMedia(type) {
+      try {
+        currentFilter = type;
+        ['all', 'video', 'image'].forEach(t => {
+          const btn = document.getElementById(`filter-${t}`);
+          if (!btn) return;
+          btn.className = t === type
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+        });
+        renderMedia();
+      } catch (e) {}
+    }
+
+    function openAdminModal() {
+      try {
+        const modal = document.getElementById('admin-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        updateAuthUI();
+      } catch (e) {}
+    }
+
+    function closeAdminModal() {
+      try {
+        const modal = document.getElementById('admin-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      } catch (e) {}
+    }
+
+    function updateAuthUI() {
+      try {
+        const authSec = document.getElementById('auth-section');
+        const dashSec = document.getElementById('dashboard-section');
+        if (!authSec || !dashSec) return;
+
+        if (sessionLoggedIn) {
+          authSec.classList.add('hidden');
+          dashSec.classList.remove('hidden');
+          const welcome = document.getElementById('admin-welcome');
+          if (welcome) welcome.innerText = `Xush kelibsiz, ${DEFAULT_ADMIN.name}!`;
+          renderAdminList();
+        } else {
+          authSec.classList.remove('hidden');
+          dashSec.classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function handleLogin(e) {
+      try {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        const userEl = document.getElementById('login-user');
+        const passEl = document.getElementById('login-pass');
+        const err = document.getElementById('login-error');
+
+        const user = userEl ? userEl.value.trim() : '';
+        const pass = passEl ? passEl.value.trim() : '';
+
+        if (user === DEFAULT_ADMIN.login && pass === DEFAULT_ADMIN.pass) {
+          if (err) err.classList.add('hidden');
+          sessionLoggedIn = true;
+          updateAuthUI();
+        } else {
+          if (err) err.classList.remove('hidden');
+        }
+      } catch (errEx) {}
+    }
+
+    function logoutAdmin() {
+      try {
+        sessionLoggedIn = false;
+        const userEl = document.getElementById('login-user');
+        const passEl = document.getElementById('login-pass');
+        if (userEl) userEl.value = '';
+        if (passEl) passEl.value = '';
+        updateAuthUI();
+      } catch (e) {}
+    }
+
+    function checkFileSize(input) {
+      try {
+        const info = document.getElementById('file-size-info');
+        const file = input && input.files ? input.files[0] : null;
+        if (!info) return;
+        if (!file) {
+          info.innerText = "Hajm chegarasi: 100 MB";
+          info.className = "text-[11px] text-slate-400 mt-1 block";
+          return;
+        }
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        if (file.size > MAX_FILE_SIZE) {
+          info.innerText = `Xato: Fayl hajmi ${sizeMB} MB (100 MB dan oshmasligi kerak).`;
+          info.className = "text-[11px] text-rose-400 mt-1 block";
+        } else {
+          info.innerText = `Tanlangan fayl: ${sizeMB} MB (faqat sizda ko'rinadi)`;
+          info.className = "text-[11px] text-emerald-400 mt-1 block";
+        }
+      } catch (e) {}
+    }
+
+    async function handleMediaUpload(e) {
+      try {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        const title = (document.getElementById('media-title')?.value || '').trim();
+        const type = document.getElementById('media-type')?.value || 'video';
+        const desc = (document.getElementById('media-desc')?.value || '').trim();
+        const urlInput = (document.getElementById('media-url')?.value || '').trim();
+        const fileInput = document.getElementById('media-file');
+        const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+        if (!title || !desc) return;
+
+        const id = 'media-' + Date.now();
+        let src = '';
+        let isLocalBlob = false;
+
+        if (urlInput) {
+          src = urlInput;
+        } else if (file) {
+          if (file.size > MAX_FILE_SIZE) {
+            alert("Fayl hajmi 100 MB dan katta!");
+            return;
+          }
+          src = safeCreateObjectURL(file);
+          isLocalBlob = true;
+          if (db) {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).put({
+                id,
+                type,
+                title,
+                desc,
+                blob: file,
+                fileName: file.name
+              });
+            } catch (dbErr) {}
+          }
+        } else {
+          alert("Iltimos, URL kiriting yoki fayl tanlang.");
+          return;
+        }
+
+        appState.items.unshift({
+          id,
+          type,
+          title,
+          desc,
+          src,
+          isLocalBlob
+        });
+
+        renderMedia();
+        renderAdminList();
+
+        document.getElementById('media-title').value = '';
+        document.getElementById('media-desc').value = '';
+        document.getElementById('media-url').value = '';
+        if (fileInput) fileInput.value = '';
+        checkFileSize(fileInput);
+      } catch (err) {}
+    }
+
+    function deleteMedia(id) {
+      try {
+        appState.items = appState.items.filter(item => item.id !== id);
+        if (db) {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+          } catch (e) {}
+        }
+        renderMedia();
+        renderAdminList();
+      } catch (e) {}
+    }
+
+    function renderAdminList() {
+      try {
+        const list = document.getElementById('admin-media-list');
+        if (!list) return;
+        if (!appState.items.length) {
+          list.innerHTML = `<p class="text-xs text-slate-400">Hozircha fayllar yo'q.</p>`;
+          return;
+        }
+        list.innerHTML = appState.items.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-bold text-white block truncate">${item.title}</span>
+              <span class="text-slate-400 truncate block">${item.type.toUpperCase()} — ${item.isLocalBlob ? 'Mahalliy (faqat sizda)' : item.src}</span>
+            </div>
+            <button type="button" onclick="deleteMedia('${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white font-bold transition shrink-0 cursor-pointer">
+              O'chirish
+            </button>
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    function exportForGitHub() {
+      try {
+        const publicItems = appState.items
+          .filter(i => !i.isLocalBlob && i.src && !i.src.startsWith('blob:'))
+          .map(({ id, type, title, desc, src }) => ({ id, type, title, desc, src }));
+
+        const payload = JSON.stringify({
+          admin: DEFAULT_ADMIN,
+          items: publicItems
+        }, null, 2);
+
+        const dataScript = document.getElementById('embedded-data');
+        if (dataScript) {
+          dataScript.textContent = '\n    ' + payload.split('\n').join('\n    ') + '\n  ';
+        }
+
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = safeCreateObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
